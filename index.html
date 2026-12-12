@@ -213,8 +213,8 @@ button.small{padding:5px 10px;font-size:13px}
 (function(){
 const $=id=>document.getElementById(id);
 if(!window.THREE){document.querySelector('#menu p').textContent='The 3D engine did not load. Check your connection and reload the page.';return;}
-const SUPABASE_URL='YOUR_SUPABASE_URL';
-const SUPABASE_KEY='YOUR_SUPABASE_PUBLISHABLE_KEY';
+const SUPABASE_URL='https://skgbixejiwzhcarznhcs.supabase.co';
+const SUPABASE_KEY='sb_publishable_pNxqSxmhZMaJ9vH4NjvhUQ_okgYjx3s';
 const supabaseReady=!!(window.supabase&&SUPABASE_URL.startsWith('https://')&&SUPABASE_KEY&&SUPABASE_KEY!=='YOUR_SUPABASE_PUBLISHABLE_KEY');
 const cloud=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z);
