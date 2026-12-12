@@ -75,7 +75,9 @@ begin
   if not found then raise exception 'Administrator profile not found'; end if;
   select * into v_target from public.players where lower(username) = lower(p_username) for update;
   if not found then raise exception 'Target account not found'; end if;
-  if v_target.user_id = v_admin.user_id then raise exception 'Choose another account'; end if;
+  if p_mode = 'gift' and v_target.user_id = v_admin.user_id then
+    raise exception 'Choose a different account for a gift';
+  end if;
 
   v_admin_cash := coalesce((v_admin.profile->>'cash')::bigint, 0);
   v_target_cash := coalesce((v_target.profile->>'cash')::bigint, 0);
