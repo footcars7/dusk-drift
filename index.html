@@ -608,10 +608,10 @@ function updateGarage(){
 }
 const adminStatus=m=>{$('adminStatus').textContent=m;};
 function adminReady(){if(!cloud){adminStatus('Connect Supabase before using admin tools.');return false;}if(!acctUser||!acctUser.isAdmin){adminStatus('Sign in to the administrator account to use these tools.');return false;}return true;}
-function getAdminTarget(){
+function getAdminTarget(allowSelf=false){
   const name=$('adminTarget').value.trim().toLowerCase();
   if(!NAME_RE.test(name))throw Error('Enter a valid account name (3–16 letters, numbers or underscores).');
-  if(name===acctUser.name)throw Error('Choose another account as the target.');
+  if(!allowSelf&&name===acctUser.name)throw Error('Choose another account as the target.');
   return name;
 }
 async function adminMoney(gift){
@@ -619,7 +619,7 @@ async function adminMoney(gift){
   const amount=Math.floor(+$('adminAmount').value);
   if(!Number.isSafeInteger(amount)||amount<1||amount>1000000000)return adminStatus('Enter an amount from $1 to $1,000,000,000.');
   try{
-    const target=getAdminTarget(),{error}=await cloud.rpc('admin_adjust_money',{p_username:target,p_amount:amount,p_mode:gift?'gift':'grant'});
+    const target=getAdminTarget(!gift),{error}=await cloud.rpc('admin_adjust_money',{p_username:target,p_amount:amount,p_mode:gift?'gift':'grant'});
     if(error)throw error;
     const {data,error:readError}=await cloud.from('players').select('username,profile').eq('user_id',acctUser.id).single();
     if(readError)throw readError;profile=sanitize(data.profile);persist();refreshMoney();
