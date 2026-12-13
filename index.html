@@ -423,7 +423,7 @@ function setWorld(m,o){
 }
 
 /* ---------- profile: money, garage, saves ---------- */
-const PRICES=[0,4000,12000,30000,90000,220000,550000,1400000,3500000,10000000],PAY=[1,2,4,7,12,20,35,60,100,160];
+const PRICES=[0,4000,12000,30000,90000,220000,550000,1400000,3500000,10000000],PAY=[1,1.1,1.25,1.5,1.75,2,2.5,3,4,5];
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 function freshProfile(){return {v:2,stamp:0,cash:1000,earned:0,owned:[0],car:0,paint:0,bests:{},laps:{}};}
 function sanitize(p){const o=Object.assign(freshProfile(),p||{});
